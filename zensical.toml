@@ -1,0 +1,61 @@
+[project]
+site_author = "Eistonen Kodan Sasen"
+site_name = "EVE - Industry and You"
+site_url = "https://industry-and-you.starfoundry.space"
+
+nav = [
+    {"Home" = "index.md"},
+    {"Interface" = [
+        "interface/index.md",
+    ]},
+    {"Structures" = [
+        "structures/index.md",
+        "structures/engineering.md",
+        "structures/refineries.md",
+    ]},
+    {"Blueprints" = [
+        "blueprints/index.md",
+        "blueprints/bpo.md",
+        "blueprints/bpc.md",
+        "blueprints/t2.md",
+        "blueprints/story.md",
+        "blueprints/faction.md",
+        "blueprints/reaction.md",
+    ]},
+    {"Production" = [
+        "production/index.md",
+        "production/t1.md",
+        "production/t2.md",
+        "production/t3.md",
+        "production/drugs.md",
+        "production/structures.md",
+        "production/capital.md",
+        "production/super_titan.md",
+    ]},
+    {"Logistics" = [
+        "logistics/index.md",
+    ]},
+    {"Oranization" = [
+        "organization/index.md",
+        "organization/containers.md",
+        "organization/hangar.md",
+        "organization/between_structures.md",
+    ]},
+    {"Tools" = [
+        "tools/index.md",
+    ]},
+    {"Misc" = [
+        "misc/taxes.md",
+    ]},
+]
+
+[project.theme]
+features = [
+    "navigation.path",
+    "navigation.tabs",
+    "navigation.tabs.sticky",
+    "navigation.sections",
+]
+
+[project.theme.palette]
+scheme = "slate"

@@ -1,0 +1,34 @@
+name: industry-webapp
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  # Make sure every job on main has unique group id (run_id), so cancel-in-progress only affects PR's
+  # https://stackoverflow.com/questions/74117321/if-condition-in-concurrency-in-gha
+  group: ${{ github.workflow }}-${{ github.head_ref && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read # for checkout
+  packages: write # for ghcr.io
+
+jobs:
+  build-image:
+    uses: ./.github/workflows/common_build_docker.yml
+    secrets: inherit
+    with:
+      name: industry/webapp
+      image: industry-webapp
+
+  ship-id:
+    uses: ./.github/workflows/common_deploy.yml
+    needs:
+      - build-image
+    secrets: inherit
+    with:
+      image: ${{ needs.build-image.outputs.IMAGE }}
+      image-name: industry-webapp
+      folder: industry-alpha

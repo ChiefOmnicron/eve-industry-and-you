@@ -1,0 +1,18 @@
+site_name: EVE - Industry and You
+site_url: https://eiay.rcimade.space
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+
+plugins:
+  - meta
+  - privacy
+  - search
+  - tags
+  - awesome-nav
+
+markdown_extensions:
+  - admonition
